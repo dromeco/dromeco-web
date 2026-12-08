@@ -41,6 +41,9 @@ body{margin:0;background:#021417;font-family:Inter,system-ui,sans-serif;color:rg
 .ck.on{background:rgba(255,255,255,.62);border-color:transparent}
 .note{font-size:13px;color:rgba(255,255,255,.6);margin:0 0 10px}
 .warn{font-size:13px;color:#fff;margin:0 0 10px;padding:8px 12px;border:1px solid rgba(252,178,37,.5);border-radius:10px}
+.wl{border:1px solid rgba(252,178,37,.45);border-radius:16px;padding:14px 16px;margin:0 0 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.wl .wt{flex:1;min-width:220px;font-size:14px;line-height:1.5}
+.wl b{font-family:Sora,sans-serif;font-weight:600;color:#fff;font-size:14px}
 .ft{font-size:12px;color:rgba(255,255,255,.5);margin-top:28px}
 .ft a{color:rgba(255,255,255,.75)}
 </style></head><body>
@@ -52,6 +55,7 @@ body{margin:0;background:#021417;font-family:Inter,system-ui,sans-serif;color:rg
 <span style="display:flex;align-items:center;gap:6px"><span class="d" style="border:1px solid rgba(255,255,255,.4)"></span>uusi</span>
 <span style="display:flex;align-items:center;gap:6px"><span class="d" style="background:#fcb225"></span>julkaistu?</span>
 <span style="display:flex;align-items:center;gap:6px"><span class="d" style="background:rgba(255,255,255,.62)"></span>julkaistu</span></div>
+<div id="wl"></div>
 <div id="list"></div>
 <p class="ft">Kysyttävää? Saku · <a href="tel:+358504404690">050 440 4690</a></p>
 </div>
@@ -99,7 +103,15 @@ function gate(msg){document.getElementById('h1').innerHTML='Asiakas<span style="
  document.getElementById('sum').innerHTML=(msg?esc(msg)+' ':'')+'Syötä Sakulta saamasi koodi.';
  document.getElementById('list').innerHTML='<form class="row" onsubmit="event.preventDefault();const v=this.c.value.trim();if(v){location.search=\'?k=\'+encodeURIComponent(v)}"><input class="in" name="c" autocomplete="off" aria-label="Koodi" placeholder="Koodi"><button class="btn g">Avaa</button></form>';
  document.querySelector('.dp > div').style.display='none'}
+function loadSettings(){return new Promise(res=>{const sc=document.createElement('script');sc.src='asetukset.js?t='+Math.floor(Date.now()/60000);sc.onload=res;sc.onerror=res;document.head.appendChild(sc);setTimeout(res,3000)})}
+function wlHtml(){
+ const url=typeof WHITELIST_LINKKI==='string'?WHITELIST_LINKKI.trim():'',until=typeof WHITELIST_VOIMASSA==='string'?WHITELIST_VOIMASSA.trim():'';
+ if(!url)return '';
+ const m=until.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),end=m?new Date(+m[1],+m[2]-1,+m[3],23,59,59):null,fi=m?(+m[3])+'.'+(+m[2])+'.'+m[1]:'';
+ if(end&&end<new Date())return '<div class="wl"><div class="wt"><b>Musiikin whitelisting</b><br>Linkki vanhentui '+esc(fi)+'. Älä julkaise videoita ennen kuin olet saanut uuden linkin. Soita tai viesti Sakulle: <a style="color:#fff" href="tel:+358504404690">050 440 4690</a>.</div></div>';
+ return '<div class="wl"><div class="wt"><b>Musiikin whitelisting</b>'+(fi?' · voimassa '+esc(fi)+' asti':'')+'<br>Jokainen julkaistu video ja klippi: kopioi videon linkki, avaa whitelisting, valitse <i>Clear a video</i>, liitä linkki ja valitse <i>Safelist video</i>.</div><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(url)+'">Avaa whitelisting</a></div>'}
 async function load(){
+ await loadSettings();
  if(!DEMO&&(!API||!K)){gate(API?'':'Portaali avataan pian.');return}
  if(DEMO){D=demo()}else{try{const r=await fetch(API+'?k='+encodeURIComponent(K));D=await r.json();if(D.error==='Tuntematon tunniste'){try{localStorage.removeItem('dp_k')}catch(e){}gate('Koodia ei tunnistettu.');return}if(D.error)throw D.error}catch(e){document.getElementById('sum').textContent='Sivua ei saatu ladattua. Päivitä hetken päästä tai soita Sakulle.';return}}
  const firstOpen=D.eps.find(e=>e.sets.some(s=>s.st<2||s.upd));oe=firstOpen?String(firstOpen.n):null;
@@ -135,7 +147,7 @@ function lpHtml(){const L=D.lp;if(!L)return '';const done=L.steps.filter(s=>s.do
    h+='</div></div>'}});
  return h+'<div style="height:10px"></div></div>'}
 
-function r(){const ready=D.eps.length;
+function r(){const ready=D.eps.length;document.getElementById('wl').innerHTML=wlHtml();
  document.getElementById('h1').innerHTML=esc(D.sarja)+'. <span style="font-family:\'Instrument Serif\',Georgia,serif;font-style:italic;font-weight:400;color:#fcb225">Kausi '+esc(D.kausi)+'.</span>';
  let h=lpHtml(),q=0;
  D.eps.forEach(e=>{const i=String(e.n),n=String(e.n).padStart(2,'0');
