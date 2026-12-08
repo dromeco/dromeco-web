@@ -107,6 +107,8 @@ async function load(){
 
 function ev(id,e){if(DEMO)return;fetch(API+'?a=ev&k='+encodeURIComponent(K)+'&id='+encodeURIComponent(id)+'&e='+e).catch(()=>{})}
 function getFile(id){if(DEMO||id==='x')return;const a=document.createElement('a');a.href=dlUrl(id);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+/* pienet tiedostot (SRT, kuvat) taustalla ilman uutta välilehteä: ei ponnahdusikkunaestoa */
+function getQuiet(id){if(DEMO||id==='x')return;const f=document.createElement('iframe');f.style.display='none';f.src=dlUrl(id);document.body.appendChild(f);setTimeout(()=>f.remove(),60000)}
 
 const dot=s=>s.upd?'<span class="d" style="background:#fcb225"></span>':s.st===0?'<span class="d" style="border:1px solid rgba(255,255,255,.4)"></span>':s.st===1?'<span class="d" style="background:#fcb225"></span>':'<span class="d" style="background:rgba(255,255,255,.62)"></span>';
 const lab=s=>s.upd?'<span class="lab">PÄIVITETTY</span>':s.st===1?'<span class="lab">JULKAISTU?</span>':s.st===2?'<span class="lab" style="color:rgba(255,255,255,.5)">JULKAISTU</span>':'';
@@ -156,11 +158,11 @@ function te(i){oe=oe===i?null:i;of=null;playing=null;r()}
 function tf(k){of=of===k?null:k;playing=null;r()}
 function pl(k){playing=k;r()}
 function markDl(s){ev(s.id,'dl');if(s.upd){s.upd=false;s.st=1}else if(s.st===0)s.st=1}
-function dlAll(i,j){const s=S(i,j);s.files.forEach((f,n)=>setTimeout(()=>getFile(f.id),n*700));markDl(s);r()}
+function dlAll(i,j){const s=S(i,j);s.files.forEach((f,n)=>{if(n===0)getFile(f.id);else setTimeout(()=>getQuiet(f.id),n*800)});markDl(s);r()}
 function dl1(i,j,fi){const s=S(i,j);getFile(s.files[fi].id);markDl(s);r()}
 function pb(i,j,on){const s=S(i,j);ev(s.id,on?'pub':'unpub');s.st=on?2:1;r()}
 function lt(j){const t=D.lp.steps[j];t.done=!t.done;ev('lp:'+t.id,t.done?'lp_on':'lp_off');r()}
-function lpFile(j,mi){D.lp.steps[j].mat[mi].ids.forEach((id,n)=>setTimeout(()=>getFile(id),n*700))}
+function lpFile(j,mi){D.lp.steps[j].mat[mi].ids.forEach((id,n)=>{if(n===0)getFile(id);else setTimeout(()=>getQuiet(id),n*800)})}
 function copy(b,txt){const o=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()});b.textContent='Kopioitu';setTimeout(()=>b.textContent=o,1500)}
 function cpS(b,i,j){copy(b,S(i,j).text)}
 function cpT(b,j,mi){copy(b,D.lp.steps[j].mat[mi].text)}
