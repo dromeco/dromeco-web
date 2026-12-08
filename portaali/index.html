@@ -114,7 +114,9 @@ async function load(){
  await loadSettings();
  if(!DEMO&&(!API||!K)){gate(API?'':'Portaali avataan pian.');return}
  if(DEMO){D=demo()}else{try{const r=await fetch(API+'?k='+encodeURIComponent(K));D=await r.json();if(D.error==='Tuntematon tunniste'){try{localStorage.removeItem('dp_k')}catch(e){}gate('Koodia ei tunnistettu.');return}if(D.error)throw D.error}catch(e){document.getElementById('sum').textContent='Sivua ei saatu ladattua. Päivitä hetken päästä tai soita Sakulle.';return}}
- const firstOpen=D.eps.find(e=>e.sets.some(s=>s.st<2||s.upd));oe=firstOpen?String(firstOpen.n):null;
+ /* ensimmäisellä käynnillä yksi jakso auki esimerkiksi, myöhemmin kaikki kiinni */
+ let seen=false;try{seen=localStorage.getItem('dp_seen')==='1';localStorage.setItem('dp_seen','1')}catch(e){}
+ const firstOpen=D.eps.find(e=>e.sets.some(s=>s.st<2||s.upd));oe=(!seen&&firstOpen)?String(firstOpen.n):null;
  const p=new URLSearchParams(location.search);if(p.has('oe'))oe=p.get('oe');if(p.has('of'))of=p.get('of');
  r()}
 
