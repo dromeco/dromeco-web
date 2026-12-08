@@ -14,5 +14,5 @@
 //  Kun päivämäärä on ohi, portaali piilottaa linkin ja pyytää asiakasta ottamaan yhteyttä.
 //  Älä poista lainausmerkkejä äläkä puolipistettä rivin lopusta.
 
-var WHITELIST_LINKKI   = 'https://www.epidemicsound.com/client-clearing/4f5c8111-8353-40df-b549-c6b9f7e47f12/';
-var WHITELIST_VOIMASSA = '2026-06-28';
+var WHITELIST_LINKKI   = 'https://www.epidemicsound.com/client-clearing/879835a0-e668-425d-917a-08acaa07dee7/';
+var WHITELIST_VOIMASSA = '';
