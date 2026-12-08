@@ -15,4 +15,4 @@
 //  Älä poista lainausmerkkejä äläkä puolipistettä rivin lopusta.
 
 var WHITELIST_LINKKI   = 'https://www.epidemicsound.com/client-clearing/879835a0-e668-425d-917a-08acaa07dee7/';
-var WHITELIST_VOIMASSA = '';
+var WHITELIST_VOIMASSA = '2027-01-08';
