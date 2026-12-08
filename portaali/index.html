@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Dromeco · Asiakasportaali</title>
+<link rel="icon" href="../favicon.png"><link rel="preload" href="../fonts/sora-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sora;font-weight:500;font-display:swap;src:url(../fonts/sora-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:600;font-display:swap;src:url(../fonts/sora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+*{box-sizing:border-box}
+.in{font:16px Inter,sans-serif;padding:11px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;width:220px}
+body{margin:0;background:#021417;font-family:Inter,system-ui,sans-serif;color:rgba(255,255,255,.78)}
+.dp{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+.so{font-family:Sora,system-ui,sans-serif}
+.ep{border-top:1px solid rgba(255,255,255,.10)}
+.eh{display:flex;align-items:center;gap:14px;padding:16px 4px;cursor:pointer}
+.num{font-family:Sora,sans-serif;font-size:13px;color:rgba(255,255,255,.55);width:22px;flex-shrink:0;display:flex}
+.tt{flex:1;min-width:0;font-family:Sora,sans-serif;font-weight:500;font-size:15px;color:#fff}
+.meta{font-size:13px;color:rgba(255,255,255,.6);white-space:nowrap}
+.dots{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;max-width:110px;justify-content:flex-end}
+.d{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sub{font-family:Sora,sans-serif;font-size:11px;letter-spacing:.18em;color:rgba(255,255,255,.5);padding:12px 4px 4px 36px}
+.fr{display:flex;align-items:center;gap:12px;padding:13px 4px 13px 36px;cursor:pointer;font-size:14px;border-radius:10px}
+.fr:hover,.fr.o{background:rgba(255,255,255,.04)}
+.fr.o{border-radius:14px 14px 0 0;margin-left:28px;padding-left:8px}
+.fr .fn{flex:1;min-width:0;color:#fff}
+.lab{font-family:Sora,sans-serif;font-size:11px;letter-spacing:.1em;white-space:nowrap;color:#fff}
+.chev{width:16px;height:16px;flex-shrink:0;color:rgba(255,255,255,.5)}
+.det{margin:0 0 12px 28px;padding:12px;background:rgba(255,255,255,.04);border-radius:0 0 14px 14px}
+.dw{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.dt{flex:1;min-width:220px;font-size:14px;line-height:1.6;white-space:pre-line;max-height:260px;overflow:auto}
+.prev{background:#052125 center/cover no-repeat;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;overflow:hidden;border:0;padding:0}
+.prev iframe{width:100%;height:100%;border:0}
+.play{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font-family:Sora,sans-serif;font-weight:600;font-size:13px;border-radius:99px;padding:9px 16px;cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
+.btn.g{background:#fcb225;border-color:#fcb225;color:#052125}
+.btn.q{border-color:transparent;color:rgba(255,255,255,.6)}
+.chip{font-family:Sora,sans-serif;font-size:12px;border-radius:99px;padding:6px 12px;cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.ck{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;padding:0}
+.ck.on{background:rgba(255,255,255,.62);border-color:transparent}
+.note{font-size:13px;color:rgba(255,255,255,.6);margin:0 0 10px}
+.warn{font-size:13px;color:#fff;margin:0 0 10px;padding:8px 12px;border:1px solid rgba(252,178,37,.5);border-radius:10px}
+.ft{font-size:12px;color:rgba(255,255,255,.5);margin-top:28px}
+.ft a{color:rgba(255,255,255,.75)}
+</style></head><body>
+<div class="dp">
+<span class="so" style="font-weight:600;font-size:11px;letter-spacing:.24em;color:#fff">DROMECO <span style="color:#fcb225">PRODUCTIONS</span></span>
+<h1 id="h1" class="so" style="font-weight:500;font-size:30px;line-height:1.08;letter-spacing:-.025em;color:#fff;margin:22px 0 8px"></h1>
+<p id="sum" style="font-size:14px;margin:0 0 6px">Ladataan…</p>
+<div style="display:flex;gap:16px;font-size:12px;color:rgba(255,255,255,.62);margin:0 0 18px;align-items:center;flex-wrap:wrap">
+<span style="display:flex;align-items:center;gap:6px"><span class="d" style="border:1px solid rgba(255,255,255,.4)"></span>uusi</span>
+<span style="display:flex;align-items:center;gap:6px"><span class="d" style="background:#fcb225"></span>julkaistu?</span>
+<span style="display:flex;align-items:center;gap:6px"><span class="d" style="background:rgba(255,255,255,.62)"></span>julkaistu</span></div>
+<div id="list"></div>
+<p class="ft">Kysyttävää? Saku · <a href="tel:+358504404690">050 440 4690</a></p>
+</div>
+<script>
+/* Aseta tähän Apps Scriptin web-app-osoite (päättyy /exec). Tyhjä = demotila. */
+const API='';
+const QS=new URLSearchParams(location.search);
+const DEMO=QS.get('demo')==='1';
+let K=QS.get('k')||'';
+try{if(K)localStorage.setItem('dp_k',K);else K=localStorage.getItem('dp_k')||''}catch(e){}
+
+const SV={r:'M9 6l6 6-6 6',u:'M6 15l6-6 6 6',d:'M6 9l6 6 6-6'};
+const CH=d=>'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+SV[d]+'"/></svg>';
+const DL='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const OK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#021417" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const PLAY='<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#052125"><path d="M8 5v14l11-7z"/></svg></span>';
+const ROCK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3-5a9 9 0 0 0 6-8a3 3 0 0 0-3-3a9 9 0 0 0-8 6a6 6 0 0 0-5 3"/><circle cx="15" cy="9" r="1"/></svg>';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dlUrl=id=>'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);
+const viewUrl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
+const prevUrl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
+const thUrl=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800';
+
+let D=null,oe=null,of=null,playing=null;
+
+function demo(){const T=['Kaupan aliarvioitu ala','Kauppiasvalmennus ja isot päätökset','Sää ja sattuma','Kiertotalous','Punainen matto'];
+ const init=[[2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2],[1,1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]];
+ const txt='Suomessa voisi olla kesä aina? EI KIITOS. 🌧️\n\nIhmisenä sade ei ilahduta, mutta kauppiasversio on onnellinen, mitä hullumpi sää on.\n\n#sydanpelissa #kauppiaanarki';
+ return {sarja:'Sydän Pelissä',kausi:1,yht:10,lp:{ohjeet:[{l:'Dromeco Launchpack ohjeet',id:'x'},{l:'Julkaisu ohje',id:'x'},{l:'YouTube starttiopas',id:'x'},{l:'Spotify starttiopas',id:'x'}],
+  steps:[{id:'yt1',g:'YOUTUBE',t:'Luo kanava bränditilinä',note:'Älä käytä henkilökohtaista Google-tiliä.',video:'x',mat:[{type:'file',l:'Profiilikuva 1080×1080',ids:['x']}],done:true},
+  {id:'yt2',g:'YOUTUBE',t:'Lisää banneri ja kanavan kuvaus',video:'x',mat:[{type:'file',l:'Bannerit',ids:['x','x','x','x','x']},{type:'text',l:'Kanavan kuvaus',text:'Sydän Pelissä on podcast yrittäjyydestä…'}],done:true},
+  {id:'yt3',g:'YOUTUBE',t:'Avaa pitkät videot puhelinvahvistuksella',note:'Vahvistus voi kestää 24 tuntia. Tee tämä ensin.',video:null,mat:[],done:false},
+  {id:'yt4',g:'YOUTUBE',t:'Luo podcast-soittolista',video:null,mat:[{type:'file',l:'Kansikuva',ids:['x']},{type:'text',l:'Podcastin kuvaus',text:'…'}],done:false},
+  {id:'sp1',g:'SPOTIFY',t:'Luo ohjelma Spotify for Creatorsissa',video:null,mat:[{type:'file',l:'Kansikuva',ids:['x']},{type:'text',l:'Sarjan kuvaus',text:'…'}],done:false},
+  {id:'sp2',g:'SPOTIFY',t:'Yhdistä Apple Podcasts RSS-syötteellä',note:'Onnistuu vasta ensimmäisen jakson julkaisun jälkeen.',video:null,mat:[],done:false}]},
+  eps:T.map((t,i)=>{const s=[{id:'A'+i,g:'',n:'Pääjakso',m:'16:9',k:'h',files:[{l:'Video'},{l:'Thumbnail'},{l:'SRT'}]}];
+   for(let b=1;b<=5;b++)s.push({id:'B'+i+b,g:'PYSTYKLIPIT',n:'Klippi B0'+b,m:'9:16',k:'v',files:[{l:'Klippi'}]});
+   for(let c=1;c<=2;c++)s.push({id:'C'+i+c,g:'LINKEDIN',n:'LinkedIn C0'+c,m:'16:9',k:'h',files:[{l:'Klippi'},{l:'Thumbnail'},{l:'SRT'}]});
+   s.forEach((x,j)=>{x.st=init[i][j];x.text=txt;x.files.forEach(f=>f.id='x');x.preview='x'});
+   if(i===2)s[3].upd=true;
+   return {n:i+1,t,sets:s}})}}
+
+function gate(msg){document.getElementById('h1').innerHTML='Asiakas<span style="font-family:\'Instrument Serif\',Georgia,serif;font-style:italic;font-weight:400;color:#fcb225">portaali.</span>';
+ document.getElementById('sum').innerHTML=(msg?esc(msg)+' ':'')+'Syötä Sakulta saamasi koodi.';
+ document.getElementById('list').innerHTML='<form class="row" onsubmit="event.preventDefault();const v=this.c.value.trim();if(v){location.search=\'?k=\'+encodeURIComponent(v)}"><input class="in" name="c" autocomplete="off" aria-label="Koodi" placeholder="Koodi"><button class="btn g">Avaa</button></form>';
+ document.querySelector('.dp > div').style.display='none'}
+async function load(){
+ if(!DEMO&&(!API||!K)){gate(API?'':'Portaali avataan pian.');return}
+ if(DEMO){D=demo()}else{try{const r=await fetch(API+'?k='+encodeURIComponent(K));D=await r.json();if(D.error==='Tuntematon tunniste'){try{localStorage.removeItem('dp_k')}catch(e){}gate('Koodia ei tunnistettu.');return}if(D.error)throw D.error}catch(e){document.getElementById('sum').textContent='Sivua ei saatu ladattua. Päivitä hetken päästä tai soita Sakulle.';return}}
+ const firstOpen=D.eps.find(e=>e.sets.some(s=>s.st<2||s.upd));oe=firstOpen?String(firstOpen.n):null;
+ const p=new URLSearchParams(location.search);if(p.has('oe'))oe=p.get('oe');if(p.has('of'))of=p.get('of');
+ r()}
+
+function ev(id,e){if(DEMO)return;fetch(API+'?a=ev&k='+encodeURIComponent(K)+'&id='+encodeURIComponent(id)+'&e='+e).catch(()=>{})}
+function getFile(id){if(DEMO||id==='x')return;const a=document.createElement('a');a.href=dlUrl(id);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+
+const dot=s=>s.upd?'<span class="d" style="background:#fcb225"></span>':s.st===0?'<span class="d" style="border:1px solid rgba(255,255,255,.4)"></span>':s.st===1?'<span class="d" style="background:#fcb225"></span>':'<span class="d" style="background:rgba(255,255,255,.62)"></span>';
+const lab=s=>s.upd?'<span class="lab">PÄIVITETTY</span>':s.st===1?'<span class="lab">JULKAISTU?</span>':s.st===2?'<span class="lab" style="color:rgba(255,255,255,.5)">JULKAISTU</span>':'';
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+
+function preview(id,key,vert,thumb){const sz=vert?'width:110px;height:196px':'width:100%;max-width:340px;aspect-ratio:16/9';
+ if(playing===key&&!DEMO)return '<div class="prev" style="'+sz+'"><iframe src="'+prevUrl(id)+'" allow="autoplay" allowfullscreen></iframe></div>';
+ const bg=(!DEMO&&(thumb||id))?'background-image:url('+thUrl(thumb||id)+');':'';
+ return '<button class="prev" aria-label="Katso" style="'+sz+';'+bg+'" onclick="pl(\''+key+'\')">'+PLAY+'</button>'}
+
+function lpHtml(){const L=D.lp;if(!L)return '';const done=L.steps.filter(s=>s.done).length,all=done===L.steps.length;
+ let h='<div class="ep"><div class="eh" onclick="te(\'lp\')"><span class="num">'+ROCK+'</span><span class="tt">Launchpack</span><span class="meta">'+(all?'Valmis':done+' / '+L.steps.length+' tehty')+'</span>'+CH(oe==='lp'?'u':'d')+'</div>';
+ if(oe!=='lp')return h+'</div>';
+ if(L.ohjeet.length){h+='<div style="padding:0 4px 8px 36px"><p class="note" style="margin:0 0 6px">Ohjeet</p><div class="row">'+L.ohjeet.map(o=>'<a class="chip" target="_blank" rel="noopener" href="'+(DEMO?'#':viewUrl(o.id))+'">'+esc(o.l)+'</a>').join('')+'</div></div>'}
+ let last='';L.steps.forEach((t,j)=>{if(t.g!==last){h+='<div class="sub">'+esc(t.g)+'</div>';last=t.g}
+  const k='lp-'+j,o=of===k;
+  h+='<div class="fr'+(o?' o':'')+'" onclick="tf(\''+k+'\')"><button class="ck'+(t.done?' on':'')+'" aria-label="Merkitse tehdyksi" onclick="event.stopPropagation();lt('+j+')">'+(t.done?OK:'')+'</button><span class="fn" style="'+(t.done?'color:rgba(255,255,255,.55)':'')+'">'+esc(t.t)+'</span>'+CH(o?'u':'r')+'</div>';
+  if(o){h+='<div class="det">'+(t.note?'<p class="note">'+esc(t.note)+'</p>':'');
+   if(t.video)h+='<div style="margin-bottom:12px">'+preview(t.video,k,false,null)+'</div>';
+   h+='<div class="row">';
+   t.mat.forEach((m,mi)=>{h+=m.type==='file'?'<button class="btn" onclick="lpFile('+j+','+mi+')">Lataa '+esc(lc(m.l))+(m.ids.length>1?' ('+m.ids.length+')':'')+'</button>':'<button class="btn" onclick="cpT(this,'+j+','+mi+')">Kopioi '+esc(lc(m.l))+'</button>'});
+   h+=t.done?'<button class="btn q" onclick="lt('+j+')">Peru merkintä</button>':'<button class="btn g" onclick="lt('+j+')">Merkitse tehdyksi</button>';
+   h+='</div></div>'}});
+ return h+'<div style="height:10px"></div></div>'}
+
+function r(){const ready=D.eps.length;
+ document.getElementById('h1').innerHTML=esc(D.sarja)+'. <span style="font-family:\'Instrument Serif\',Georgia,serif;font-style:italic;font-weight:400;color:#fcb225">Kausi '+esc(D.kausi)+'.</span>';
+ let h=lpHtml(),q=0;
+ D.eps.forEach(e=>{const i=String(e.n),n=String(e.n).padStart(2,'0');
+  e.sets.forEach(s=>{if(s.st===1||s.upd)q++});
+  h+='<div class="ep"><div class="eh" onclick="te(\''+i+'\')"><span class="num">'+n+'</span><span class="tt">'+esc(e.t||'Jakso '+e.n)+'</span><span class="dots">'+e.sets.map(dot).join('')+'</span>'+CH(oe===i?'u':'d')+'</div>';
+  if(oe===i){let last='';h+='<div style="padding-bottom:10px">';e.sets.forEach((s,j)=>{
+   if(s.g!==last){if(s.g)h+='<div class="sub">'+esc(s.g)+'</div>';last=s.g}
+   const k=i+'-'+j,o=of===k;
+   h+='<div class="fr'+(o?' o':'')+'" onclick="tf(\''+k+'\')">'+dot(s)+'<span class="fn">'+esc(s.n)+' <span style="color:rgba(255,255,255,.45)">· '+esc(s.m)+'</span></span>'+lab(s)+CH(o?'u':'r')+'</div>';
+   if(o){h+='<div class="det">'+(s.upd?'<p class="warn">Tästä on korjattu versio. Lataa uudelleen ja vaihda jo julkaistu tiedosto.</p>':'')+'<div class="dw">'+preview(s.preview,k,s.k==='v',s.thumb)+'<div class="dt">'+esc(s.text)+'</div></div>';
+    h+='<div class="row" style="margin-bottom:10px"><button class="btn" onclick="dlAll(\''+i+'\','+j+')">Lataa kaikki</button><button class="btn" onclick="cpS(this,\''+i+'\','+j+')">Kopioi teksti</button>'+(s.st===1&&!s.upd?'<button class="btn g" onclick="pb(\''+i+'\','+j+',1)">Kyllä, julkaistu</button>':'')+(s.st===2?'<button class="btn q" onclick="pb(\''+i+'\','+j+',0)">Peru julkaisu</button>':'')+'</div>';
+    h+='<div class="row"><span style="font-size:12px;color:rgba(255,255,255,.5)">Yksittäin:</span>'+s.files.map((f,fi)=>'<button class="chip" onclick="dl1(\''+i+'\','+j+','+fi+')">'+DL+esc(f.l)+'</button>').join('')+'</div></div>'}});
+  h+='</div>'}h+='</div>'});
+ for(let x=ready+1;x<=D.yht;x++)h+='<div class="ep"><div class="eh" style="cursor:default"><span class="num">'+String(x).padStart(2,'0')+'</span><span class="tt" style="color:rgba(255,255,255,.45);font-weight:400">Jakso '+x+'</span><span class="meta" style="color:rgba(255,255,255,.45)">Tulossa</span></div></div>';
+ document.getElementById('list').innerHTML=h+'<div class="ep"></div>';
+ document.getElementById('sum').textContent=ready+' / '+D.yht+' jaksoa toimitettu'+(q?' · '+q+' odottaa':' · kaikki kuitattu')}
+
+const S=(i,j)=>D.eps.find(e=>String(e.n)===i).sets[j];
+function te(i){oe=oe===i?null:i;of=null;playing=null;r()}
+function tf(k){of=of===k?null:k;playing=null;r()}
+function pl(k){playing=k;r()}
+function markDl(s){ev(s.id,'dl');if(s.upd){s.upd=false;s.st=1}else if(s.st===0)s.st=1}
+function dlAll(i,j){const s=S(i,j);s.files.forEach((f,n)=>setTimeout(()=>getFile(f.id),n*700));markDl(s);r()}
+function dl1(i,j,fi){const s=S(i,j);getFile(s.files[fi].id);markDl(s);r()}
+function pb(i,j,on){const s=S(i,j);ev(s.id,on?'pub':'unpub');s.st=on?2:1;r()}
+function lt(j){const t=D.lp.steps[j];t.done=!t.done;ev('lp:'+t.id,t.done?'lp_on':'lp_off');r()}
+function lpFile(j,mi){D.lp.steps[j].mat[mi].ids.forEach((id,n)=>setTimeout(()=>getFile(id),n*700))}
+function copy(b,txt){const o=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()});b.textContent='Kopioitu';setTimeout(()=>b.textContent=o,1500)}
+function cpS(b,i,j){copy(b,S(i,j).text)}
+function cpT(b,j,mi){copy(b,D.lp.steps[j].mat[mi].text)}
+load();
+</script></body></html>
