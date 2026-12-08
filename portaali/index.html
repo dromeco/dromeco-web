@@ -70,7 +70,8 @@ const OK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0
 const PLAY='<span class="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#052125"><path d="M8 5v14l11-7z"/></svg></span>';
 const ROCK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3-5a9 9 0 0 0 6-8a3 3 0 0 0-3-3a9 9 0 0 0-8 6a6 6 0 0 0-5 3"/><circle cx="15" cy="9" r="1"/></svg>';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dlUrl=id=>'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);
+/* usercontent-osoite: Androidin Drive-sovellus ei kaappaa sitä, ja confirm=t ohittaa isojen tiedostojen virusvaroitussivun */
+const dlUrl=id=>'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download&confirm=t';
 const viewUrl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
 const prevUrl=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
 const thUrl=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w800';
