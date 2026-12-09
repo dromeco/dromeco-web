@@ -41,14 +41,15 @@ body{margin:0;background:#021417;font-family:Inter,system-ui,sans-serif;color:rg
 .ck.on{background:rgba(255,255,255,.62);border-color:transparent}
 .note{font-size:13px;color:rgba(255,255,255,.6);margin:0 0 10px}
 .warn{font-size:13px;color:#fff;margin:0 0 10px;padding:8px 12px;border:1px solid rgba(252,178,37,.5);border-radius:10px}
-.wl{border:1px solid rgba(252,178,37,.45);border-radius:16px;padding:14px 16px;margin:0 0 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.wl{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;margin:0 0 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .wl .wt{flex:1;min-width:220px;font-size:14px;line-height:1.5}
 .wl b{font-family:Sora,sans-serif;font-weight:600;color:#fff;font-size:14px}
 .ft{font-size:12px;color:rgba(255,255,255,.5);margin-top:28px}
 .ft a{color:rgba(255,255,255,.75)}
 .btn.dn,.chip.dn{color:rgba(255,255,255,.42);border-color:rgba(255,255,255,.12)}
-.gt{font-family:Sora,sans-serif;font-size:12px;border-radius:99px;padding:7px 13px;cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
-.gm .gt{background:#fff;color:#021417;border-color:#fff}
+.gt{font-family:Sora,sans-serif;font-weight:600;font-size:15px;border-radius:99px;padding:13px 24px;margin:0 0 18px;cursor:pointer;background:#fcb225;border:1px solid #fcb225;color:#052125;animation:pu 1.6s 3}
+.gm .gt{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);font-size:13px;padding:9px 16px;animation:none}
+#list .btn.g:not(.nx),#wl .btn.g{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
 .gm .gd{color:rgba(255,255,255,.5)!important}
 .gm .dg{background:rgba(255,255,255,.3)!important}
 .gm .wl,.gm .warn{border-color:rgba(255,255,255,.18)}
@@ -68,9 +69,10 @@ body{margin:0;background:#021417;font-family:Inter,system-ui,sans-serif;color:rg
 #gb .gn{font-family:Sora,sans-serif;color:#fcb225;white-space:nowrap}
 </style></head><body>
 <div class="dp">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="so" style="font-weight:600;font-size:11px;letter-spacing:.24em;color:#fff">DROMECO <span class="gd" style="color:#fcb225">PRODUCTIONS</span></span><button id="gt" class="gt" style="display:none" onclick="tg()">Ohjattu tila</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="so" style="font-weight:600;font-size:11px;letter-spacing:.24em;color:#fff">DROMECO <span class="gd" style="color:#fcb225">PRODUCTIONS</span></span></div>
 <h1 id="h1" class="so" style="font-weight:500;font-size:30px;line-height:1.08;letter-spacing:-.025em;color:#fff;margin:22px 0 8px"></h1>
-<p id="sum" style="font-size:14px;margin:0 0 6px">Ladataan…</p>
+<p id="sum" style="font-size:14px;margin:0 0 14px">Ladataan…</p>
+<button id="gt" class="gt" style="display:none" onclick="tg()">Aloita ohjattu tila</button>
 <div style="display:flex;gap:16px;font-size:12px;color:rgba(255,255,255,.62);margin:0 0 18px;align-items:center;flex-wrap:wrap">
 <span style="display:flex;align-items:center;gap:6px"><span class="d" style="border:1px solid rgba(255,255,255,.4)"></span>uusi</span>
 <span style="display:flex;align-items:center;gap:6px"><span class="d dg" style="background:#fcb225"></span>julkaistu?</span>
@@ -156,16 +158,14 @@ function wlHtml(){
  if(!url)return '';
  const m=until.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),end=m?new Date(+m[1],+m[2]-1,+m[3],23,59,59):null,fi=m?(+m[3])+'.'+(+m[2])+'.'+m[1]:'';
  if(end&&end<new Date())return '<div class="wl"><div class="wt"><b>Musiikin whitelisting</b><br>Linkki vanhentui '+esc(fi)+'. Älä julkaise videoita ennen kuin olet saanut uuden linkin. Soita tai viesti Sakulle: <a style="color:#fff" href="tel:+358504404690">050 440 4690</a>.</div></div>';
- return '<div class="wl"><div class="wt"><b>Musiikin whitelisting</b>'+(fi?' · voimassa '+esc(fi)+' asti':'')+'<br>Jokainen julkaistu video ja klippi: kopioi videon linkki, avaa whitelisting, valitse <i>Clear a video</i>, liitä linkki ja valitse <i>Safelist video</i>.</div><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(url)+'">Avaa whitelisting</a></div>'}
+ return '<div class="wl"><div class="wt"><b>Musiikin whitelisting</b>'+(fi?' · voimassa '+esc(fi)+' asti':'')+'<br>Jokainen julkaistu pääjakso: kopioi videon linkki, avaa whitelisting, valitse <i>Clear a video</i>, liitä linkki ja valitse <i>Safelist video</i>.</div><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(url)+'">Avaa whitelisting</a></div>'}
 /* Välimuisti: viimeisin tilanne näytetään heti, tuore data haetaan taustalla. */
 const CKEY=()=>'dp_d_'+K;
 function cacheSave(){if(DEMO||!D)return;try{localStorage.setItem(CKEY(),JSON.stringify({t:Date.now(),d:D}))}catch(e){}}
 function cacheLoad(){try{const c=JSON.parse(localStorage.getItem(CKEY())||'null');return c&&c.d&&c.d.eps?c:null}catch(e){return null}}
 function setOpenDefaults(){
- /* ensimmäisellä käynnillä yksi jakso auki esimerkiksi, myöhemmin kaikki kiinni */
- let seen=false;try{seen=localStorage.getItem('dp_seen')==='1';localStorage.setItem('dp_seen','1')}catch(e){}
- const firstOpen=D.eps.find(e=>e.sets.some(s=>s.st<2||s.upd));oe=(!seen&&firstOpen)?String(firstOpen.n):null;
- const p=new URLSearchParams(location.search);if(p.has('oe'))oe=p.get('oe');if(p.has('of'))of=p.get('of')}
+ /* kaikki kiinni: katse ohjattuun tilaan */
+ oe=null;const p=new URLSearchParams(location.search);if(p.has('oe'))oe=p.get('oe');if(p.has('of'))of=p.get('of')}
 function fallback(){
  document.getElementById('sum').innerHTML='Portaalia ei juuri nyt saatu ladattua. Päivitä sivu hetken päästä tai soita Sakulle: <a style="color:#fff" href="tel:+358504404690">050 440 4690</a>.'}
 function staleNote(c){const d=new Date(c.t),f=d.getDate()+'.'+(d.getMonth()+1)+'. klo '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
@@ -226,7 +226,7 @@ function lpHtml(){const L=D.lp;if(!L)return '';const done=L.steps.filter(s=>s.do
 function r(){cacheSave();const ready=D.eps.length;
  const Q=steps(),dn=Q.filter(x=>x.done).length;let cand=null;if(G&&FOC){const F=Q.filter(x=>x.loc[1]===FOC);if(F.length&&F.every(x=>x.done))FOC=null;else cand=F.find(x=>!x.done)||null}NX=G?(cand||Q.find(x=>!x.done)||null):null;let scr=false;
  if(NX&&NX.id!==lastNx){oe=NX.loc[0];of=NX.loc[1];playing=null;lastNx=NX.id;scr=true}
- document.body.classList.toggle('gm',G);const gt=document.getElementById('gt');gt.style.display='';gt.textContent=G?'Ohjattu tila päällä':'Ohjattu tila';
+ document.body.classList.toggle('gm',G);const gt=document.getElementById('gt');gt.style.display='';gt.textContent=G?'Ohjattu tila päällä':'Aloita ohjattu tila';
  const sc=NX?Q.filter(x=>isLp(NX)?isLp(x):!isLp(x)&&x.i===NX.i):[];
  document.getElementById('gn').textContent=NX?(isLp(NX)?'Launchpack':'Jakso '+NX.i)+' · '+sc.filter(x=>x.done).length+' / '+sc.length:dn+' / '+Q.length;
  document.getElementById('gs').style.display=NX?'':'none';document.getElementById('gx').textContent=NX?NX.txt:'Valmis. Kaikki toimitettu aineisto on julkaistu.';document.getElementById('wl').innerHTML=wlHtml();
