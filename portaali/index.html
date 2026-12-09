@@ -134,8 +134,8 @@ function tg(){G=!G;try{localStorage.setItem('dp_g',G?'1':'0')}catch(e){}lastNx=n
 function demo(){const T=['Kaupan aliarvioitu ala','Kauppiasvalmennus ja isot päätökset','Sää ja sattuma','Kiertotalous','Punainen matto'];
  const init=[[2,2,2,2,2,2,2,2],[2,2,2,2,2,2,2,2],[1,1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]];
  const txt='Suomessa voisi olla kesä aina? EI KIITOS. 🌧️\n\nIhmisenä sade ei ilahduta, mutta kauppiasversio on onnellinen, mitä hullumpi sää on.\n\n#sydanpelissa #kauppiaanarki';
- return {sarja:'Sydän Pelissä',kausi:1,yht:10,lp:{ohjeet:[{l:'Dromeco Launchpack ohjeet',id:'x'},{l:'Julkaisu ohje',id:'x'},{l:'YouTube starttiopas',id:'x'},{l:'Spotify starttiopas',id:'x'}],
-  steps:[{id:'yt0',g:'ALOITUS',t:'Katso ensin Launchpack-ohjevideo (n. 15 min)',note:'Video näyttää koko kanavien perustamisen.',video:'x',mat:[],done:true},{id:'yt1',g:'YOUTUBE',t:'Luo kanava bränditilinä',note:'Älä käytä henkilökohtaista Google-tiliä.',video:'x',mat:[{type:'file',l:'Profiilikuva 1080×1080',ids:['x']}],done:true},
+ return {sarja:'Sydän Pelissä',kausi:1,yht:10,lp:{ohjeet:[{l:'Launchpack-opas',id:'x'},{l:'Julkaisuohje',id:'x'}],intro:'x',
+  steps:[{id:'yt1',g:'YOUTUBE',t:'Luo kanava bränditilinä',note:'Älä käytä henkilökohtaista Google-tiliä.',video:'x',mat:[{type:'file',l:'Profiilikuva 1080×1080',ids:['x']}],done:true},
   {id:'yt2',g:'YOUTUBE',t:'Lisää banneri ja kanavan kuvaus',video:'x',mat:[{type:'file',l:'Bannerit',ids:['x','x','x','x','x']},{type:'text',l:'Kanavan kuvaus',text:'Sydän Pelissä on podcast yrittäjyydestä…'}],done:true},
   {id:'yt3',g:'YOUTUBE',t:'Avaa pitkät videot puhelinvahvistuksella',note:'Vahvistus voi kestää 24 tuntia. Tee tämä ensin.',video:null,mat:[],done:false},
   {id:'yt4',g:'YOUTUBE',t:'Luo podcast-soittolista',video:null,mat:[{type:'file',l:'Kansikuva',ids:['x']},{type:'text',l:'Podcastin kuvaus',text:'…'}],done:false},
@@ -209,6 +209,7 @@ function preview(id,key,vert,thumb){const sz=vert?'width:110px;height:196px':'wi
 function lpHtml(){const L=D.lp;if(!L)return '';const done=L.steps.filter(s=>s.done).length,all=done===L.steps.length;
  let h='<div class="ep"><div class="eh" onclick="te(\'lp\')"><span class="num">'+ROCK+'</span><span class="tt">Launchpack</span><span class="meta">'+(all?'Valmis':done+' / '+L.steps.length+' tehty')+'</span>'+CH(oe==='lp'?'u':'d')+'</div>';
  if(oe!=='lp')return h+'</div>';
+ if(L.intro)h+='<div style="padding:0 4px 12px 36px"><p class="note" style="margin:0 0 6px">Koko Launchpack yhdellä videolla. Samat vaiheet löytyvät alta askel kerrallaan.</p>'+preview(L.intro,'lp-intro',false,null)+'</div>';
  if(L.ohjeet.length){h+='<div style="padding:0 4px 8px 36px"><p class="note" style="margin:0 0 6px">Ohjeet</p><div class="row">'+L.ohjeet.map(o=>'<a class="chip" target="_blank" rel="noopener" href="'+(DEMO?'#':viewUrl(o.id))+'">'+esc(o.l)+'</a>').join('')+'</div></div>'}
  let last='';L.steps.forEach((t,j)=>{if(t.g!==last){h+='<div class="sub">'+esc(t.g)+'</div>';last=t.g}
   const k='lp-'+j,o=of===k;
