@@ -275,7 +275,9 @@ function cpT(j,mi){const id='lp'+j+'m'+mi;copy({textContent:''},D.lp.steps[j].ma
 function celebrate(msg){const t=document.createElement('div');t.className='ts';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),4500);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const C=['#fcb225','#ffffff','#8a5f00','#f5f3ee'];
  for(let n=0;n<90;n++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=C[n%4];c.style.animationDuration=(2.2+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
-async function refresh(){if(DEMO||!K||!D||Date.now()-lastF<15000)return;if(pend>0){setTimeout(refresh,1500);return}lastF=Date.now();try{const f=await fetchData();if(f&&f.eps){D=f;D.lp&&D.lp.steps.forEach(t=>t.keys=t.keys||[]);replay();r()}}catch(e){}}
+async function refresh(){if(DEMO||!K||!D||Date.now()-lastF<12000)return;if(pend>0){setTimeout(refresh,1500);return}lastF=Date.now();try{const f=await fetchData();if(f&&f.eps){D=f;D.lp&&D.lp.steps.forEach(t=>t.keys=t.keys||[]);replay();r()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});window.addEventListener('focus',refresh);
+/* auki olevalla sivulla tilanne haetaan 30 s välein, jotta toisella laitteella tehdyt kuittaukset näkyvät ilman päivitystä */
+setInterval(()=>{if(document.visibilityState==='visible')refresh()},30000);
 load();
 </script></body></html>
