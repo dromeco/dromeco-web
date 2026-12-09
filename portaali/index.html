@@ -109,7 +109,7 @@ const isD=(s,k)=>(s.done||[]).indexOf(k)>=0;
 const fD=(s,fi)=>!s.upd&&(isD(s,'all')||isD(s,'f'+fi));
 const allF=s=>!s.upd&&s.files.every((f,fi)=>fD(s,fi));
 function wlOk(){const u=typeof WHITELIST_LINKKI==='string'?WHITELIST_LINKKI.trim():'';if(!u)return '';const m=(typeof WHITELIST_VOIMASSA==='string'?WHITELIST_VOIMASSA.trim():'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m&&new Date(+m[1],+m[2]-1,+m[3],23,59,59)<new Date())return '';return u}
-const needWl=s=>!!wlOk()&&s.g!=='LINKEDIN';
+const needWl=s=>!!wlOk()&&s.g==='';   /* vain pääjakso; klipit eivät tarvitse whitelistingiä (Saku 9.12.) */
 const flab=f=>f.l==='SRT'?'SRT':lc(f.l);
 const lpK=(t,mi)=>t.done||(t.keys||[]).indexOf('m'+mi)>=0;
 const isLp=x=>x.loc[0]==='lp';
@@ -182,9 +182,17 @@ async function load(){
  try{fresh=await fetchData()}catch(e){fresh=null}
  if(fresh&&fresh.error==='Tuntematon tunniste'){try{localStorage.removeItem('dp_k');localStorage.removeItem(CKEY())}catch(e){}gate('Koodia ei tunnistettu.');return}
  if(!fresh||fresh.error||!fresh.eps){if(c)staleNote(c);else fallback();return}
- const first=!c;D=fresh;if(first)setOpenDefaults();r()}
+ const first=!c;D=fresh;replay();if(first)setOpenDefaults();r()}
 
-function ev(id,e){if(DEMO)return;fetch(API+'?a=ev&k='+encodeURIComponent(K)+'&id='+encodeURIComponent(id)+'&e='+e).catch(()=>{})}
+/* Paikallinen tapahtumaloki: taustapäivitys ei saa pyyhkiä klikkausta, jota skripti ei ole vielä ehtinyt tallentaa. */
+const LOG=[];let pend=0;
+function ev(id,e){LOG.push({t:Date.now(),id,e});if(DEMO)return;pend++;fetch(API+'?a=ev&k='+encodeURIComponent(K)+'&id='+encodeURIComponent(id)+'&e='+e).catch(()=>{}).finally(()=>pend--)}
+function replay(){const now=Date.now();LOG.filter(x=>now-x.t<180000).forEach(x=>{const c=x.id.lastIndexOf('|'),base=c>0?x.id.slice(0,c):x.id,key=c>0?x.id.slice(c+1):'';
+ if(base.indexOf('lp:')===0){const t=D.lp&&D.lp.steps.find(y=>'lp:'+y.id===base);if(!t)return;
+  if(key&&(t.keys||[]).indexOf(key)<0)t.keys=(t.keys||[]).concat(key);if(x.e==='lp_on')t.done=true;if(x.e==='lp_off')t.done=false;if(x.e==='skip')t.skip=true;if(x.e==='unskip')t.skip=false;return}
+ let s=null;D.eps.forEach(e=>e.sets.forEach(y=>{if(y.id===base)s=y}));if(!s)return;
+ if(key&&!isD(s,key))s.done=(s.done||[]).concat(key);if(x.e==='dl'){if(s.upd){s.upd=false}if(s.st===0)s.st=1}
+ if(x.e==='pub')s.st=2;if(x.e==='unpub')s.st=1;if(x.e==='skip')s.skip=true;if(x.e==='unskip')s.skip=false})}
 function getFile(id){if(DEMO||id==='x')return;const a=document.createElement('a');a.href=dlUrl(id);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 /* pienet tiedostot (SRT, kuvat) taustalla ilman uutta välilehteä: ei ponnahdusikkunaestoa */
 function getQuiet(id){if(DEMO||id==='x')return;const f=document.createElement('iframe');f.style.display='none';f.src=dlUrl(id);document.body.appendChild(f);setTimeout(()=>f.remove(),60000)}
@@ -216,7 +224,7 @@ function lpHtml(){const L=D.lp;if(!L)return '';const done=L.steps.filter(s=>s.do
  return h+'<div style="height:10px"></div></div>'}
 
 function r(){cacheSave();const ready=D.eps.length;
- const Q=steps(),dn=Q.filter(x=>x.done).length;let cand=null;if(G&&FOC){cand=Q.find(x=>!x.done&&x.loc[1]===FOC)||null;if(!cand)FOC=null}NX=G?(cand||Q.find(x=>!x.done)||null):null;let scr=false;
+ const Q=steps(),dn=Q.filter(x=>x.done).length;let cand=null;if(G&&FOC){const F=Q.filter(x=>x.loc[1]===FOC);if(F.length&&F.every(x=>x.done))FOC=null;else cand=F.find(x=>!x.done)||null}NX=G?(cand||Q.find(x=>!x.done)||null):null;let scr=false;
  if(NX&&NX.id!==lastNx){oe=NX.loc[0];of=NX.loc[1];playing=null;lastNx=NX.id;scr=true}
  document.body.classList.toggle('gm',G);const gt=document.getElementById('gt');gt.style.display='';gt.textContent=G?'Ohjattu tila päällä':'Ohjattu tila';
  const sc=NX?Q.filter(x=>isLp(NX)?isLp(x):!isLp(x)&&x.i===NX.i):[];
@@ -267,7 +275,7 @@ function cpT(j,mi){const id='lp'+j+'m'+mi;copy({textContent:''},D.lp.steps[j].ma
 function celebrate(msg){const t=document.createElement('div');t.className='ts';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),4500);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const C=['#fcb225','#ffffff','#8a5f00','#f5f3ee'];
  for(let n=0;n<90;n++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=C[n%4];c.style.animationDuration=(2.2+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.6+'s';c.style.transform='rotate('+Math.random()*360+'deg)';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
-async function refresh(){if(DEMO||!K||!D||Date.now()-lastF<15000)return;lastF=Date.now();try{const f=await fetchData();if(f&&f.eps){D=f;r()}}catch(e){}}
+async function refresh(){if(DEMO||!K||!D||Date.now()-lastF<15000)return;if(pend>0){setTimeout(refresh,1500);return}lastF=Date.now();try{const f=await fetchData();if(f&&f.eps){D=f;D.lp&&D.lp.steps.forEach(t=>t.keys=t.keys||[]);replay();r()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});window.addEventListener('focus',refresh);
 load();
 </script></body></html>
