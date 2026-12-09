@@ -110,15 +110,32 @@ function wlHtml(){
  const m=until.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),end=m?new Date(+m[1],+m[2]-1,+m[3],23,59,59):null,fi=m?(+m[3])+'.'+(+m[2])+'.'+m[1]:'';
  if(end&&end<new Date())return '<div class="wl"><div class="wt"><b>Musiikin whitelisting</b><br>Linkki vanhentui '+esc(fi)+'. Älä julkaise videoita ennen kuin olet saanut uuden linkin. Soita tai viesti Sakulle: <a style="color:#fff" href="tel:+358504404690">050 440 4690</a>.</div></div>';
  return '<div class="wl"><div class="wt"><b>Musiikin whitelisting</b>'+(fi?' · voimassa '+esc(fi)+' asti':'')+'<br>Jokainen julkaistu video ja klippi: kopioi videon linkki, avaa whitelisting, valitse <i>Clear a video</i>, liitä linkki ja valitse <i>Safelist video</i>.</div><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(url)+'">Avaa whitelisting</a></div>'}
-async function load(){
- await loadSettings();
- if(!DEMO&&(!API||!K)){gate(API?'':'Portaali avataan pian.');return}
- if(DEMO){D=demo()}else{try{const r=await fetch(API+'?k='+encodeURIComponent(K));D=await r.json();if(D.error==='Tuntematon tunniste'){try{localStorage.removeItem('dp_k')}catch(e){}gate('Koodia ei tunnistettu.');return}if(D.error)throw D.error}catch(e){document.getElementById('sum').textContent='Sivua ei saatu ladattua. Päivitä hetken päästä tai soita Sakulle.';return}}
+/* Välimuisti: viimeisin tilanne näytetään heti, tuore data haetaan taustalla. */
+const CKEY=()=>'dp_d_'+K;
+function cacheSave(){if(DEMO||!D)return;try{localStorage.setItem(CKEY(),JSON.stringify({t:Date.now(),d:D}))}catch(e){}}
+function cacheLoad(){try{const c=JSON.parse(localStorage.getItem(CKEY())||'null');return c&&c.d&&c.d.eps?c:null}catch(e){return null}}
+function setOpenDefaults(){
  /* ensimmäisellä käynnillä yksi jakso auki esimerkiksi, myöhemmin kaikki kiinni */
  let seen=false;try{seen=localStorage.getItem('dp_seen')==='1';localStorage.setItem('dp_seen','1')}catch(e){}
  const firstOpen=D.eps.find(e=>e.sets.some(s=>s.st<2||s.upd));oe=(!seen&&firstOpen)?String(firstOpen.n):null;
- const p=new URLSearchParams(location.search);if(p.has('oe'))oe=p.get('oe');if(p.has('of'))of=p.get('of');
- r()}
+ const p=new URLSearchParams(location.search);if(p.has('oe'))oe=p.get('oe');if(p.has('of'))of=p.get('of')}
+function fallback(){
+ document.getElementById('sum').innerHTML='Portaalia ei juuri nyt saatu ladattua. Päivitä sivu hetken päästä tai soita Sakulle: <a style="color:#fff" href="tel:+358504404690">050 440 4690</a>.'}
+function staleNote(c){const d=new Date(c.t),f=d.getDate()+'.'+(d.getMonth()+1)+'. klo '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+ const el=document.getElementById('sum');el.innerHTML=el.textContent+'<br><span style="color:#fcb225">Yhteys katkesi. Näytetään tilanne '+f+'.</span>'+(D.kansio?' <a style="color:#fff" target="_blank" rel="noopener" href="'+esc(D.kansio)+'">Avaa tiedostot Drivessa</a>':'')}
+async function fetchData(){
+ for(let i=0;i<2;i++){try{const r=await fetch(API+'?k='+encodeURIComponent(K),{cache:'no-store'});const j=await r.json();return j}catch(e){if(i)throw e;await new Promise(z=>setTimeout(z,1500))}}}
+async function load(){
+ await loadSettings();
+ if(!DEMO&&(!API||!K)){gate(API?'':'Portaali avataan pian.');return}
+ if(DEMO){D=demo();setOpenDefaults();r();return}
+ const c=cacheLoad();
+ if(c){D=c.d;setOpenDefaults();r()}
+ let fresh;
+ try{fresh=await fetchData()}catch(e){fresh=null}
+ if(fresh&&fresh.error==='Tuntematon tunniste'){try{localStorage.removeItem('dp_k');localStorage.removeItem(CKEY())}catch(e){}gate('Koodia ei tunnistettu.');return}
+ if(!fresh||fresh.error||!fresh.eps){if(c)staleNote(c);else fallback();return}
+ const first=!c;D=fresh;if(first)setOpenDefaults();r()}
 
 function ev(id,e){if(DEMO)return;fetch(API+'?a=ev&k='+encodeURIComponent(K)+'&id='+encodeURIComponent(id)+'&e='+e).catch(()=>{})}
 function getFile(id){if(DEMO||id==='x')return;const a=document.createElement('a');a.href=dlUrl(id);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
@@ -149,7 +166,7 @@ function lpHtml(){const L=D.lp;if(!L)return '';const done=L.steps.filter(s=>s.do
    h+='</div></div>'}});
  return h+'<div style="height:10px"></div></div>'}
 
-function r(){const ready=D.eps.length;document.getElementById('wl').innerHTML=wlHtml();
+function r(){cacheSave();const ready=D.eps.length;document.getElementById('wl').innerHTML=wlHtml();
  document.getElementById('h1').innerHTML=esc(D.sarja)+'. <span style="font-family:\'Instrument Serif\',Georgia,serif;font-style:italic;font-weight:400;color:#fcb225">Kausi '+esc(D.kausi)+'.</span>';
  let h=lpHtml(),q=0;
  D.eps.forEach(e=>{const i=String(e.n),n=String(e.n).padStart(2,'0');
